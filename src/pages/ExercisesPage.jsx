@@ -87,8 +87,7 @@ export default function ExercisesPage() {
           ))}
           {!loading && !error && exercises.length === 0 ? (
             <p className="subdued">
-              Backend дээр дасгал байхгүй тул түр hardcoded дасгал харуулж
-              байна.
+
             </p>
           ) : null}
         </div>
