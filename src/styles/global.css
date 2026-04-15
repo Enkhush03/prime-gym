@@ -162,6 +162,17 @@ button { cursor: pointer; }
 .no-top-gap { padding-top: 0; }
 .compact-bottom { padding-bottom: 8px; }
 .welcome-block { padding-top: 20px; }
+.welcome-block.glass-card {
+  margin: 0 8px 16px;
+  padding: 22px;
+}
+.home-qr-area {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
 .mini-label {
   position: relative; padding-left: 12px; margin-bottom: 16px; color: #eff4ff; font-weight: 600;
 }

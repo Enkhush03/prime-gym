@@ -1,9 +1,14 @@
-const API_BASE_URL = 'http://localhost:8080';
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080';
 
 async function request(path, options = {}) {
+  const token = localStorage.getItem('authToken');
+  const memberId = localStorage.getItem('memberId');
+
   const response = await fetch(`${API_BASE_URL}${path}`, {
     headers: {
       'Content-Type': 'application/json',
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      ...(memberId ? { 'x-member-id': memberId } : {}),
       ...(options.headers || {}),
     },
     ...options,
@@ -29,9 +34,10 @@ export const authApi = {
 export const memberApi = {
   fetchHome: () => request('/home'),
   fetchBranches: () => request('/branches'),
-  fetchTrainers: () => request('/branches/trainers'),
-  fetchQrToken: () => request('/branches/qr'),
+  fetchTrainers: (branchId) => request(`/branches/trainers${branchId ? `?branchId=${encodeURIComponent(branchId)}` : ''}`),
+  fetchQrToken: (branchId) => request(`/branches/qr${branchId ? `?branchId=${encodeURIComponent(branchId)}` : ''}`),
   fetchProfile: () => request('/me'),
+  fetchDietPlan: () => request('/me/diet-plan'),
   fetchMeasurements: () => request('/me/measurements'),
   updateMeasurements: (payload) => request('/me/measurements', { method: 'PUT', body: JSON.stringify(payload) }),
   fetchAttendance: () => request('/me/attendance'),
